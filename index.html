@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Jeevan // Birthday Protocol</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOADING SCREEN -->
+
+    <div id="loadingScreen">
+
+        <div class="loadingBox">
+
+            <div class="systemText">
+                SYSTEM ONLINE
+            </div>
+
+            <h1>JEEVAN</h1>
+
+            <div class="loadingLine">
+                <div id="loadingBar"></div>
+            </div>
+
+            <p id="loadingText">
+                Initializing birthday protocol...
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN MENU -->
+
+    <section id="mainMenu" class="screen hidden">
+
+        <div class="menuContainer">
+
+            <div class="topLabel">
+                CLASSIFIED // 27.08
+            </div>
+
+            <h1 class="mainTitle">
+                JEEVAN
+            </h1>
+
+            <div class="subtitle">
+                BIRTHDAY PROTOCOL
+            </div>
+
+            <div class="playerCard">
+
+                <div class="playerIcon">
+                    ⚡
+                </div>
+
+                <div>
+                    <span>PLAYER</span>
+                    <strong>JEEVAN</strong>
+                </div>
+
+            </div>
+
+            <div class="missionBox">
+
+                <div>MISSION</div>
+
+                <strong>
+                    THE FINAL RUN
+                </strong>
+
+                <p>
+                    Something special is waiting
+                    at the end.
+                </p>
+
+            </div>
+
+            <button id="startGameButton"
+                    class="mainButton">
+
+                ENTER MISSION
+                <span>▶</span>
+
+            </button>
+
+            <p class="controlsHint">
+
+                DESKTOP:
+                ARROW KEYS / A-D + SPACE
+
+                <br>
+
+                MOBILE:
+                TOUCH CONTROLS
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- GAME CANVAS -->
+
+    <canvas id="gameCanvas"></canvas>
+
+
+    <!-- GAME HUD -->
+
+    <div id="gameHUD" class="hidden">
+
+        <div class="hudItem">
+
+            <span>SCORE</span>
+
+            <strong id="score">
+                0
+            </strong>
+
+        </div>
+
+        <div class="hudItem">
+
+            <span>SHOT</span>
+
+            <strong id="mission">
+                00
+            </strong>
+
+        </div>
+
+        <div class="hudItem">
+
+            <span>PROGRESS</span>
+
+            <strong id="lives">
+                🎯 0 / 7
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- MISSION INTRO -->
+
+    <div id="missionIntro"
+         class="overlay hidden">
+
+        <div class="introBox">
+
+            <div class="warning">
+                INCOMING TRANSMISSION
+            </div>
+
+            <h2>
+                MISSION 01
+            </h2>
+
+            <p>
+                Welcome, Jeevan.
+            </p>
+
+            <p>
+                Hit all 7 targets.
+                Seven shots.
+                Seven surprises.
+            </p>
+
+            <button id="launchButton"
+                    class="mainButton">
+
+                LAUNCH
+                <span>▶</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MOBILE CONTROLS -->
+
+    <div id="mobileControls" class="hidden">
+
+        <button id="leftButton">
+            ◀
+        </button>
+
+        <button id="shootButton">
+            🎯
+        </button>
+
+        <button id="rightButton">
+            ▶
+        </button>
+
+    </div>
+
+
+    <!-- BIRTHDAY SCREEN -->
+
+    <section id="birthdayScreen"
+             class="screen hidden">
+
+        <div class="birthdayContainer">
+
+            <div class="completeBadge">
+                ★ MISSION COMPLETE ★
+            </div>
+
+            <div class="trophy">
+                🏆
+            </div>
+
+            <div class="secretText">
+                CLASSIFIED MESSAGE UNLOCKED
+            </div>
+
+            <h1>
+                HAPPY BIRTHDAY
+            </h1>
+
+            <h2>
+                JEEVAN ❤️
+            </h2>
+
+            <div class="neonLine"></div>
+
+            <p class="birthdayMessage">
+
+                You survived the mission...
+                <br>
+                but the real mission was
+                always to make you smile.
+
+            </p>
+
+            <p class="finalWish">
+
+                May this year bring you
+                everything you've been wishing for. 💖
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <script src="game.js"></script>
+
+</body>
+
+</html>

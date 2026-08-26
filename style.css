@@ -1,0 +1,1048 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    background: #02030a;
+    color: white;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 20;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #101d45 0%,
+            #050817 40%,
+            #010207 100%
+        );
+
+    z-index: 100;
+}
+
+.loadingBox {
+    width: min(90%, 600px);
+    text-align: center;
+}
+
+.systemText {
+    color: #00eaff;
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin-bottom: 15px;
+
+    animation: blink 1s infinite;
+}
+
+.loadingBox h1 {
+    font-size: clamp(55px, 14vw, 120px);
+    letter-spacing: 15px;
+
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 25px #00eaff,
+        0 0 60px #0077ff;
+}
+
+.loadingLine {
+    width: 80%;
+    height: 4px;
+
+    margin: 30px auto 15px;
+
+    background:
+        rgba(255,255,255,0.1);
+
+    overflow: hidden;
+}
+
+#loadingBar {
+    width: 0%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #006eff,
+            #00eaff,
+            #ff3cf7
+        );
+
+    box-shadow:
+        0 0 15px #00eaff;
+
+    transition: width 0.15s linear;
+}
+
+#loadingText {
+    font-size: 12px;
+    color: #8da1c7;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   MAIN MENU
+========================================================= */
+
+#mainMenu {
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(0,90,150,0.22),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(150,0,180,0.12),
+            transparent 30%
+        ),
+
+        #02030a;
+
+    overflow: hidden;
+}
+
+#mainMenu::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+
+        linear-gradient(
+            rgba(0,234,255,0.05) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(0,234,255,0.05) 1px,
+            transparent 1px
+        );
+
+    background-size: 50px 50px;
+
+    transform:
+        perspective(500px)
+        rotateX(60deg)
+        scale(1.5)
+        translateY(100px);
+
+    animation:
+        gridMove 8s linear infinite;
+}
+
+.menuContainer {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 650px);
+
+    text-align: center;
+
+    padding: 35px 25px;
+}
+
+.topLabel {
+    color: #00eaff;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.mainTitle {
+    font-size: clamp(55px,14vw,120px);
+    line-height: 0.9;
+
+    letter-spacing: 12px;
+
+    text-shadow:
+        0 0 8px #00eaff,
+        0 0 25px #00eaff,
+        0 0 50px #0077ff;
+}
+
+.subtitle {
+    margin-top: 15px;
+
+    font-size: clamp(15px,3vw,22px);
+
+    letter-spacing: 8px;
+
+    color: #ff3cf7;
+
+    text-shadow:
+        0 0 15px #ff3cf7;
+}
+
+
+/* =========================================================
+   PLAYER CARD
+========================================================= */
+
+.playerCard {
+    width: min(100%,390px);
+
+    margin: 30px auto 15px;
+
+    padding: 16px 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    text-align: left;
+
+    background:
+        rgba(0,30,60,0.55);
+
+    border:
+        1px solid
+        rgba(0,234,255,0.35);
+
+    box-shadow:
+        inset 0 0 20px
+        rgba(0,234,255,0.05),
+
+        0 0 25px
+        rgba(0,234,255,0.08);
+}
+
+.playerIcon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+
+    border:
+        1px solid #00eaff;
+
+    color: #00eaff;
+
+    box-shadow:
+        0 0 15px
+        rgba(0,234,255,0.5);
+}
+
+.playerCard span {
+    display: block;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: #6d83aa;
+}
+
+.playerCard strong {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 18px;
+
+    letter-spacing: 3px;
+}
+
+
+/* =========================================================
+   MISSION BOX
+========================================================= */
+
+.missionBox {
+    width: min(100%,390px);
+
+    margin: 15px auto 25px;
+
+    padding: 18px;
+
+    background:
+        rgba(255,255,255,0.025);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.1);
+}
+
+.missionBox div {
+    color: #ff3cf7;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+}
+
+.missionBox strong {
+    display: block;
+
+    margin-top: 8px;
+
+    letter-spacing: 3px;
+
+    font-size: 17px;
+}
+
+.missionBox p {
+    margin-top: 7px;
+
+    color: #8999b8;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.mainButton {
+    position: relative;
+
+    padding: 16px 35px;
+
+    min-width: 230px;
+
+    border:
+        1px solid #00eaff;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,110,255,0.8),
+            rgba(0,234,255,0.8)
+        );
+
+    color: white;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px
+        rgba(0,234,255,0.6),
+
+        inset 0 0 20px
+        rgba(255,255,255,0.1);
+
+    transition: 0.25s;
+}
+
+.mainButton span {
+    margin-left: 12px;
+}
+
+.mainButton:hover {
+    transform:
+        translateY(-3px)
+        scale(1.03);
+
+    box-shadow:
+        0 0 30px
+        rgba(0,234,255,0.8);
+}
+
+.controlsHint {
+    margin-top: 20px;
+
+    color: #586987;
+
+    font-size: 9px;
+
+    line-height: 1.8;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   CANVAS
+========================================================= */
+
+#gameCanvas {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: #01030a;
+
+    z-index: 1;
+}
+
+
+/* =========================================================
+   HUD
+========================================================= */
+
+#gameHUD {
+    position: fixed;
+
+    top: 18px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    display: flex;
+
+    gap: 10px;
+
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+.hudItem {
+    min-width: 105px;
+
+    padding: 9px 14px;
+
+    text-align: center;
+
+    background:
+        rgba(1,8,20,0.75);
+
+    border:
+        1px solid
+        rgba(0,234,255,0.35);
+
+    backdrop-filter:
+        blur(8px);
+}
+
+.hudItem span {
+    display: block;
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+
+    color: #65789d;
+}
+
+.hudItem strong {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #00eaff;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 30;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        rgba(0,2,10,0.75);
+
+    backdrop-filter:
+        blur(5px);
+}
+
+.introBox {
+    width: min(90%,500px);
+
+    padding: 40px 25px;
+
+    background:
+        rgba(4,12,30,0.95);
+
+    border:
+        1px solid
+        rgba(0,234,255,0.5);
+
+    box-shadow:
+        0 0 50px
+        rgba(0,234,255,0.12);
+}
+
+.warning {
+    color: #00eaff;
+
+    letter-spacing: 4px;
+
+    font-size: 11px;
+
+    margin-bottom: 15px;
+}
+
+.introBox h2 {
+    font-size: 35px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 15px;
+}
+
+.introBox p {
+    color: #8b9dbb;
+
+    margin: 8px;
+}
+
+.introBox .mainButton {
+    margin-top: 20px;
+}
+
+
+/* =========================================================
+   MOBILE CONTROLS
+========================================================= */
+
+#mobileControls {
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 25px;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 15;
+
+    display: flex;
+
+    gap: 30px;
+}
+
+#mobileControls button {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(0,220,255,0.08);
+
+    border:
+        1px solid
+        rgba(0,234,255,0.5);
+
+    color: #00eaff;
+
+    font-size: 24px;
+
+    box-shadow:
+        0 0 20px
+        rgba(0,234,255,0.15);
+
+    touch-action: none;
+}
+
+#mobileControls button:active {
+    background:
+        rgba(0,234,255,0.3);
+
+    transform:
+        scale(0.92);
+}
+
+
+/* =========================================================
+   BIRTHDAY SCREEN
+========================================================= */
+
+#birthdayScreen {
+    background:
+
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(255,20,147,0.35),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(0,234,255,0.2),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(150,0,255,0.25),
+            transparent 30%
+        ),
+
+        #080014;
+
+    overflow: hidden;
+}
+
+#birthdayScreen::before {
+    content:
+        "💖 ✨ 💗 ✨ 💕 ✨ 💖 ✨ 💗";
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 45px;
+
+    letter-spacing: 25px;
+
+    opacity: 0.15;
+
+    animation:
+        heartGlow 2s infinite alternate;
+}
+
+.birthdayContainer {
+    position: relative;
+
+    width: 90%;
+
+    max-width: 800px;
+
+    text-align: center;
+
+    z-index: 2;
+
+    animation:
+        birthdayReveal 1.5s ease-out;
+}
+
+.completeBadge {
+    color: #00eaff;
+
+    font-size: 12px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 20px;
+}
+
+.trophy {
+    font-size: 70px;
+
+    margin-bottom: 10px;
+
+    animation:
+        trophyFloat 2s ease-in-out infinite;
+}
+
+.secretText {
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    color: #8293b4;
+
+    margin-bottom: 18px;
+}
+
+.birthdayContainer h1 {
+    font-size:
+        clamp(35px,9vw,80px);
+
+    letter-spacing: 5px;
+
+    line-height: 1;
+
+    text-shadow:
+        0 0 10px #ff1493,
+        0 0 25px #ff1493,
+        0 0 50px #ff1493,
+        0 0 90px #ff1493;
+}
+
+.birthdayContainer h2 {
+    margin-top: 12px;
+
+    font-size:
+        clamp(45px,12vw,105px);
+
+    letter-spacing: 7px;
+
+    color: #ff3cae;
+
+    text-shadow:
+        0 0 10px #ff1493,
+        0 0 30px #ff1493,
+        0 0 60px #ff1493,
+        0 0 100px #ff1493;
+
+    animation:
+        birthdayPulse 1.2s infinite alternate;
+}
+
+.neonLine {
+    width: 230px;
+
+    height: 2px;
+
+    margin: 25px auto;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #00eaff,
+            #ff3cf7,
+            transparent
+        );
+
+    box-shadow:
+        0 0 12px #ff3cf7;
+}
+
+.birthdayMessage {
+    font-size:
+        clamp(17px,4vw,22px);
+
+    line-height: 1.8;
+
+    color: #f4f4ff;
+}
+
+.finalWish {
+    margin-top: 18px;
+
+    color: #8d9ab5;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   ✨ GLITTER
+========================================================= */
+
+.glitter {
+    position: fixed;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    box-shadow:
+        0 0 6px currentColor,
+        0 0 14px currentColor,
+        0 0 25px currentColor;
+
+    animation:
+        glitterBurst 2.5s ease-out forwards;
+}
+
+.finalGlitter {
+    width: 9px;
+    height: 9px;
+
+    box-shadow:
+        0 0 8px currentColor,
+        0 0 18px currentColor,
+        0 0 35px currentColor;
+}
+
+@keyframes glitterBurst {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(0)
+            translate(0,0)
+            rotate(0deg);
+    }
+
+    15% {
+        opacity: 1;
+
+        transform:
+            scale(1.7)
+            translate(
+                calc(var(--x) * 0.15),
+                calc(var(--y) * 0.15)
+            );
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            scale(0.3)
+            translate(
+                var(--x),
+                var(--y)
+            )
+            rotate(720deg);
+    }
+}
+
+
+/* =========================================================
+   💖 HEARTS
+========================================================= */
+
+.birthdayHeart {
+    position: fixed;
+
+    z-index: 10000;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(
+            0 0 10px #ff1493
+        );
+
+    animation:
+        heartExplosion 3s ease-out forwards;
+}
+
+@keyframes heartExplosion {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(0)
+            translate(0,0);
+    }
+
+    15% {
+        opacity: 1;
+
+        transform:
+            scale(1.4)
+            translate(
+                calc(var(--x) * 0.15),
+                calc(var(--y) * 0.15)
+            );
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            scale(0.5)
+            translate(
+                var(--x),
+                var(--y)
+            )
+            rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes blink {
+
+    0%,100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes gridMove {
+
+    from {
+        background-position:
+            0 0,
+            0 0;
+    }
+
+    to {
+        background-position:
+            0 50px,
+            50px 0;
+    }
+}
+
+@keyframes trophyFloat {
+
+    0%,100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-12px);
+    }
+}
+
+@keyframes birthdayReveal {
+
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes birthdayPulse {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes heartGlow {
+
+    from {
+        opacity: 0.08;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0.25;
+        transform: scale(1.08);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width:600px) {
+
+    .mainTitle {
+        letter-spacing: 7px;
+    }
+
+    .subtitle {
+        letter-spacing: 4px;
+    }
+
+    .playerCard,
+    .missionBox {
+        width: 95%;
+    }
+
+    #gameHUD {
+        top: 8px;
+
+        width: 96%;
+
+        justify-content: center;
+    }
+
+    .hudItem {
+        min-width: 80px;
+
+        padding: 7px;
+    }
+
+    .hudItem span {
+        font-size: 7px;
+    }
+
+    .hudItem strong {
+        font-size: 12px;
+    }
+
+    #mobileControls {
+        display: flex;
+    }
+
+    .birthdayContainer h2 {
+        letter-spacing: 3px;
+    }
+
+    #birthdayScreen::before {
+        font-size: 28px;
+        letter-spacing: 10px;
+    }
+
+}
